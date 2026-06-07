@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <img src="images/foodwaste.jpg" style="width:100%;max-height:250px;object-fit:cover;">
+<head>
+    <title>NGO Dashboard - ReServe AI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            margin: 0;
+        }
+
+        header {
+            background: #51cf66;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stats {
+            text-align:center;
+            padding:10px;
+            font-size:18px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-left: 5px solid red;
+        }
+
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .accepted {
+            background: #d4edda;
+            border-left: 5px solid green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏥 NGO Dashboard - ReServe AI</h1>
+</header>
+
+<!-- 📊 IMPACT COUNTER -->
+<div class="stats">
+    🍱 Meals Saved: <span id="saved">0</span>
+</div>
+
+<div class="container" id="ngoBox">
+
+    <h2>📦 Available Surplus Food</h2>
+
+</div>
+
+<script>
+
+let saved = 0;
+
+// 🏥 CREATE NGO ALERT CARD
+function notifyNGO(food, qty) {
+
+    let box = document.getElementById("ngoBox");
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <h3>🍱 ${food}</h3>
+        <p>Quantity: ${qty}</p>
+        <button onclick="acceptFood(this, '${food}', ${qty})">
+            ✅ Accept Pickup
+        </button>
+    `;
+
+    box.appendChild(card);
+}
+
+// ✅ ACCEPT FUNCTION
+function acceptFood(btn, food, qty) {
+
+    saved += qty;
+    document.getElementById("saved").innerText = saved;
+
+    let card = btn.parentElement;
+
+    card.classList.add("accepted");
+
+    card.innerHTML = `
+        <h3>✔ Pickup Assigned</h3>
+        <p>${food} will be collected soon.</p>
+    `;
+}
+
+// 🧪 TEST DATA (auto load demo items)
+notifyNGO("Biryani", 5);
+notifyNGO("Sandwich", 3);
+notifyNGO("Rice Meals", 7);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <img src="images/restaurant1.jpg" style="width:100%;max-height:300px;object-fit:cover;">
+    <title>Restaurant Dashboard - ReServe AI</title>
+
+    <style>
+        body {font-family:Arial;background:#f4f4f4;margin:0;}
+
+        .nav {
+            background:#ff6b6b;
+            color:white;
+            padding:10px;
+            text-align:center;
+        }
+
+        .container {
+            display:flex;
+            gap:20px;
+            padding:20px;
+        }
+
+        .box {
+            background:white;
+            padding:20px;
+            width:50%;
+            border-radius:10px;
+        }
+
+        input, button {
+            width:100%;
+            padding:10px;
+            margin:5px 0;
+        }
+
+        button {
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        .item {
+            background:#f1f1f1;
+            padding:10px;
+            margin-top:10px;
+        }
+
+        .ai {
+            background:#e7f5ff;
+            padding:10px;
+            margin-top:10px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <h2>🍽 Restaurant Dashboard</h2>
+    <a href="index.html">Home</a> |
+    <a href="login.html">Login</a> |
+    <a href="food.html">Customer</a> |
+    <a href="ngo.html">NGO</a>
+</div>
+
+<div class="container">
+
+    <!-- LEFT: ADD FOOD -->
+    <div class="box">
+        <h2>Add Food</h2>
+
+        <input id="name" placeholder="Food Name">
+        <input id="qty" type="number" placeholder="Quantity">
+        <input id="price" type="number" placeholder="Price">
+
+        <button onclick="addFood()">Add Food</button>
+
+        <h3>Food List</h3>
+        <div id="list"></div>
+    </div>
+
+    <!-- RIGHT: AI -->
+    <div class="box">
+        <h2>🤖 AI Prediction</h2>
+        <div class="ai" id="ai">
+            Add food to see AI prediction
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+let foods = JSON.parse(localStorage.getItem("foods")) || [];
+
+// 🧠 ADD FOOD (CONNECTED SYSTEM)
+function addFood() {
+
+    let name = document.getElementById("name").value;
+    let qty = document.getElementById("qty").value;
+    let price = document.getElementById("price").value;
+
+    if(!name || !qty || !price) {
+        alert("Fill all fields");
+        return;
+    }
+
+    let foodItem = {
+        name: name,
+        qty: Number(qty),
+        price: Number(price)
+    };
+
+    foods.push(foodItem);
+
+    localStorage.setItem("foods", JSON.stringify(foods));
+
+    alert("Food Added ✔");
+
+    render();
+    updateAI();
+}
+
+// 📦 SHOW LIST
+function render() {
+
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    foods.forEach(f => {
+
+        let div = document.createElement("div");
+        div.className = "item";
+
+        div.innerText = `${f.name} - Qty: ${f.qty} - ₹${f.price}`;
+
+        list.appendChild(div);
+    });
+}
+
+// 🤖 AI LOGIC (IMPROVED)
+function updateAI() {
+
+    let total = 0;
+
+    foods.forEach(f => total += f.qty);
+
+    let msg = "";
+
+    if(total < 10) {
+        msg = "🟢 Low surplus → Most food will sell";
+    }
+    else if(total < 30) {
+        msg = "🟡 Medium surplus → Start preparing discounts";
+    }
+    else {
+        msg = "🔴 High surplus → Activate AI discount system + NGO alert";
+    }
+
+    document.getElementById("ai").innerText = msg;
+}
+
+// INIT
+render();
+updateAI();
+
+</script>
+
+</body>
+</html>

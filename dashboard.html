@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ReServe Impact Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align:center;
+            margin:0;
+        }
+
+        h1 {
+            background:#4dabf7;
+            color:white;
+            padding:15px;
+            margin:0;
+        }
+
+        .box {
+            background:white;
+            margin:20px auto;
+            padding:20px;
+            width:320px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+            font-size:18px;
+        }
+
+        .big {
+            font-size:22px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 ReServe Impact Dashboard</h1>
+
+<div class="box">
+    🍱 Meals Listed: <span id="listed">0</span>
+</div>
+
+<div class="box">
+    🏥 NGO Pickups: <span id="ngo">0</span>
+</div>
+
+<div class="box">
+    ♻ Total Food Saved (units): <span id="waste">0</span>
+</div>
+
+<div class="box">
+    💰 Estimated Revenue Saved: ₹<span id="money">0</span>
+</div>
+
+<script>
+
+// 📦 LOAD DATA
+let foods = JSON.parse(localStorage.getItem("foods")) || [];
+let ngo = JSON.parse(localStorage.getItem("ngo")) || [];
+
+// 🍱 Meals Listed
+document.getElementById("listed").innerText = foods.length;
+
+// 🏥 NGO pickups
+document.getElementById("ngo").innerText = ngo.length;
+
+// ♻ Total food saved (sum of quantities from NGO pickups)
+let savedUnits = 0;
+
+ngo.forEach(item => {
+    savedUnits += Number(item.qty || 0);
+});
+
+document.getElementById("waste").innerText = savedUnits;
+
+// 💰 Revenue saved (simple model: avg ₹200 per item saved unit)
+let revenue = savedUnits * 200;
+
+document.getElementById("money").innerText = revenue;
+
+</script>
+
+</body>
+</html>

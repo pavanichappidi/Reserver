@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ReServe AI - Smart Pricing System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        nav {
+            background: #4dabf7;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .time-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .time {
+            padding: 10px 15px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .food-section {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .food-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .food-card {
+            width: 200px;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        #ngoContainer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 250px;
+        }
+
+        .ngo-alert {
+            background: #d4edda;
+            border-left: 5px solid green;
+            padding: 8px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🍱 ReServe AI - Smart Pricing System</h2>
+</nav>
+
+<!-- TIME -->
+<div class="time-boxes">
+    <div class="time" onclick="setMode('morning')">🌅 Morning</div>
+    <div class="time" onclick="setMode('afternoon')">🌞 Afternoon</div>
+    <div class="time" onclick="setMode('evening')">🌇 Evening</div>
+    <div class="time" onclick="setMode('night')">🌙 Night</div>
+</div>
+
+<div id="ngoContainer"></div>
+
+<section class="food-section">
+    <h1>Available Meals</h1>
+
+    <div class="food-container">
+
+        <!-- EXISTING -->
+        <div class="food-card">
+            <img src="images/biryani.jpg">
+            <h3>Biryani</h3>
+            <p>₹<span id="p1">100</span></p>
+            <button onclick="reserve('Biryani',100,'s1')">Reserve</button>
+            <p>Stock: <span id="s1">5</span></p>
+        </div>
+
+        <div class="food-card">
+            <img src="images/chicken-rice.jpg">
+            <h3>Chicken Rice</h3>
+            <p>₹<span id="p2">120</span></p>
+            <button onclick="reserve('Chicken Rice',120,'s2')">Reserve</button>
+            <p>Stock: <span id="s2">3</span></p>
+        </div>
+
+        <div class="food-card">
+            <img src="images/sandwich.jpg">
+            <h3>Sandwich</h3>
+            <p>₹<span id="p3">60</span></p>
+            <button onclick="reserve('Sandwich',60,'s3')">Reserve</button>
+            <p>Stock: <span id="s3">6</span></p>
+        </div>
+
+        <div class="food-card">
+            <img src="images/burger.jpg">
+            <h3>Burger</h3>
+            <p>₹<span id="p4">80</span></p>
+            <button onclick="reserve('Burger',80,'s4')">Reserve</button>
+            <p>Stock: <span id="s4">7</span></p>
+        </div>
+
+        <!-- 🔥 ADDED ITEMS -->
+
+        <div class="food-card">
+            <img src="images/noodles.jpg">
+            <h3>Fried Rice</h3>
+            <p>₹<span id="p5">90</span></p>
+            <button onclick="reserve('Fried Rice',90,'s5')">Reserve</button>
+            <p>Stock: <span id="s5">8</span></p>
+        </div>
+
+        <div class="food-card">
+            <img src="images/pizza.jpg">
+            <h3>Pizza</h3>
+            <p>₹<span id="p6">110</span></p>
+            <button onclick="reserve('Pizza',110,'s6')">Reserve</button>
+            <p>Stock: <span id="s6">4</span></p>
+        </div>
+
+        <div class="food-card">
+            <img src="images/idli.jpg">
+            <h3>Idli</h3>
+            <p>₹<span id="p7">40</span></p>
+            <button onclick="reserve('Idli',40,'s7')">Reserve</button>
+            <p>Stock: <span id="s7">10</span></p>
+        </div>
+
+        <div class="food-card">
+            <img src="images/dosa.jpg">
+            <h3>Dosa</h3>
+            <p>₹<span id="p8">50</span></p>
+            <button onclick="reserve('Dosa',50,'s8')">Reserve</button>
+            <p>Stock: <span id="s8">9</span></p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+
+let mode = "morning";
+
+function setMode(m) {
+    mode = m;
+    updatePrices();
+}
+
+function getPrice(price) {
+
+    let hour = new Date().getHours();
+
+    let closingHour = 22; // 10 PM closing time
+
+    // how close to closing time (0 → 1)
+    let factor = (closingHour - hour) / closingHour;
+
+    if (factor < 0) factor = 0;
+
+    // dynamic discount (more closer to night → cheaper)
+    return price * (0.3 + factor * 0.7);
+}
+
+function updatePrices() {
+
+    document.getElementById("p1").innerText = getPrice(100).toFixed(0);
+    document.getElementById("p2").innerText = getPrice(120).toFixed(0);
+    document.getElementById("p3").innerText = getPrice(60).toFixed(0);
+    document.getElementById("p4").innerText = getPrice(80).toFixed(0);
+    document.getElementById("p5").innerText = getPrice(90).toFixed(0);
+    document.getElementById("p6").innerText = getPrice(110).toFixed(0);
+    document.getElementById("p7").innerText = getPrice(40).toFixed(0);
+    document.getElementById("p8").innerText = getPrice(50).toFixed(0);
+}
+
+function reserve(name, price, stockId) {
+
+    let stock = document.getElementById(stockId);
+    let value = parseInt(stock.innerText);
+
+    if (value <= 0) {
+        alert("Sold Out!");
+        return;
+    }
+
+    value--;
+    stock.innerText = value;
+
+    let finalPrice = getPrice(price);
+
+    alert(name + " Reserved at ₹" + finalPrice.toFixed(0));
+
+    if (value <= 2) {
+        notifyNGO(name, value);
+    }
+}
+
+function notifyNGO(food, qty) {
+
+    let box = document.getElementById("ngoContainer");
+
+    let div = document.createElement("div");
+    div.className = "ngo-alert";
+    div.innerText = food + " | Qty: " + qty;
+
+    box.appendChild(div);
+
+    setTimeout(() => div.remove(), 5000);
+}
+
+updatePrices();
+
+</script>
+
+</body>
+</html>

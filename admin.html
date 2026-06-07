@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - ReServe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>Admin Panel</h2>
+    <ul>
+        <li><a href="food.html">Back to App</a></li>
+    </ul>
+</nav>
+
+<section class="food-page">
+
+    <h2>Manage Meals</h2>
+
+    <div class="login-box">
+
+        <input type="text" id="name" placeholder="Food Name">
+        <input type="number" id="price" placeholder="Price">
+        <input type="number" id="qty" placeholder="Stock">
+
+        <button class="btn" onclick="addFood()">Add Food</button>
+
+    </div>
+
+    <h3 style="margin-top:30px;">Current Food List</h3>
+    <div id="list"></div>
+
+</section>
+
+<script>
+
+let foods = JSON.parse(localStorage.getItem("foods")) || [];
+
+function addFood() {
+
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+    let qty = document.getElementById("qty").value;
+
+    if (!name || !price || !qty) {
+        alert("Fill all fields");
+        return;
+    }
+
+    foods.push({
+        id: Date.now(),
+        name,
+        price: Number(price),
+        qty: Number(qty)
+    });
+
+    localStorage.setItem("foods", JSON.stringify(foods));
+
+    alert("Food Added");
+
+    render();
+}
+
+function render() {
+
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    foods.forEach(f => {
+
+        let div = document.createElement("div");
+        div.className = "card";
+
+        div.innerHTML = `
+            <h3>${f.name}</h3>
+            <p>₹${f.price}</p>
+            <p>Stock: ${f.qty}</p>
+        `;
+
+        list.appendChild(div);
+    });
+}
+
+render();
+
+</script>
+
+</body>
+</html>
